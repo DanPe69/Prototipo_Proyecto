@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Subir imágenes - MySQL y Firebase</title>
+</head>
+<body>
+  <h1>Subir imagen de usuario (MySQL)</h1>
+
+  <form id="mysqlForm" enctype="multipart/form-data">
+    <label>Nombre:</label>
+    <input type="text" name="name" required><br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email" required><br><br>
+
+    <label>Contraseña:</label>
+    <input type="password" name="password" required><br><br>
+
+    <label>Imagen de usuario:</label>
+    <input type="file" name="image" accept="image/*" required><br><br>
+
+    <button type="submit">Subir a MySQL</button>
+  </form>
+
+  <div id="mysqlResult"></div>
+
+  <hr>
+
+  <div id="firebaseSection" style="display:none;">
+    <h1>Guardar datos del juego (Firebase)</h1>
+
+    <form id="firebaseForm">
+      <label>Título del juego:</label>
+      <input type="text" name="title" required><br><br>
+
+      <label>Género:</label>
+      <input type="text" name="genre" required><br><br>
+
+      <label>Fecha de lanzamiento:</label>
+      <input type="date" name="releaseDate"><br><br>
+
+      <label>ID del usuario (referencia):</label>
+      <input type="text" name="userId" id="userIdField" readonly><br><br>
+
+      <label>Horas jugadas:</label>
+      <input type="number" name="hoursPlayed" value="0"><br><br>
+
+      <label>Logros:</label>
+      <input type="number" name="achievements" value="0"><br><br>
+
+      <button type="submit">Guardar en Firebase</button>
+    </form>
+
+    <div id="firebaseResult"></div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
